@@ -15,7 +15,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
   if (toasts.length === 0) return null;
 
   return (
-    <div className="fixed bottom-20 right-4 z-50 flex flex-col gap-2 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-36 right-4 z-50 flex flex-col gap-2 sm:bottom-6 sm:right-6">
       {toasts.map((toast) => {
         const isError = toast.variant === 'error';
         return (
@@ -24,14 +24,14 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
             role="status"
             className={`flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-medium shadow-lg ring-1 transition-all ${
               isError
-                ? 'bg-red-50 text-red-900 ring-red-200'
-                : 'bg-slate-900 text-white ring-slate-800'
+                ? 'bg-red-50 text-red-900 ring-red-200 dark:bg-red-950/90 dark:text-red-100 dark:ring-red-900'
+                : 'bg-zinc-900 text-zinc-50 ring-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:ring-zinc-200'
             }`}
           >
             {isError ? (
-              <AlertCircle size={16} className="shrink-0 text-red-600" />
+              <AlertCircle size={16} className="shrink-0 text-red-600 dark:text-red-400" />
             ) : (
-              <CheckCircle2 size={16} className="shrink-0 text-emerald-400" />
+              <CheckCircle2 size={16} className="shrink-0 text-emerald-400 dark:text-emerald-600" />
             )}
             <span>{toast.message}</span>
             <button

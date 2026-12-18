@@ -57,7 +57,6 @@ export function DailySpendChart({ year, monthIndex, expenses }: DailySpendChartP
     if (range === 'week') {
       const bounds = getPresetDateBounds('this_week');
       startISO = bounds.start;
-      // Show full 7 days Mon-Sun
       const monday = new Date(`${bounds.start}T00:00:00`);
       const sunday = new Date(monday);
       sunday.setDate(monday.getDate() + 6);
@@ -84,7 +83,7 @@ export function DailySpendChart({ year, monthIndex, expenses }: DailySpendChartP
     const result: ChartBar[] = [];
     const cursor = new Date(`${startISO}T00:00:00`);
     const end = new Date(`${endISO}T00:00:00`);
-    const maxDays = 90; // Guard against huge custom ranges
+    const maxDays = 90;
     let count = 0;
 
     while (cursor <= end && count < maxDays) {
@@ -122,43 +121,46 @@ export function DailySpendChart({ year, monthIndex, expenses }: DailySpendChartP
   const chartHeight = 140;
   const chartWidth = 620;
   const barGap = bars.length > 20 ? 4 : 8;
-  const barWidth = Math.max(4, (chartWidth - barGap * Math.max(0, bars.length - 1)) / Math.max(1, bars.length));
+  const barWidth = Math.max(
+    4,
+    (chartWidth - barGap * Math.max(0, bars.length - 1)) / Math.max(1, bars.length),
+  );
   const avgY = chartHeight - (avgPerBar / maxAmount) * (chartHeight - 12);
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+    <div className="rounded-2xl border border-zinc-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900">Spending Graph</h3>
-          <p className="text-xs text-slate-400">
+          <h3 className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+            Spending Graph
+          </h3>
+          <p className="mt-0.5 text-xs text-zinc-400 dark:text-zinc-500">
             Total: {formatCurrency(totalInRange)} • Peak: {formatCurrency(peakAmount)}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-xl bg-slate-100 p-1">
-            {(
-              [
-                ['week', 'Week'],
-                ['month', 'Month'],
-                ['year', 'Year'],
-                ['custom', 'Custom'],
-              ] as const
-            ).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setRange(key)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                  range === key
-                    ? 'bg-white text-slate-900 shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+        <div className="flex rounded-xl bg-zinc-100 p-1 dark:bg-zinc-800/80">
+          {(
+            [
+              ['week', 'Week'],
+              ['month', 'Month'],
+              ['year', 'Year'],
+              ['custom', 'Custom'],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setRange(key)}
+              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                range === key
+                  ? 'bg-white text-zinc-900 shadow-2xs dark:bg-zinc-950 dark:text-zinc-100'
+                  : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -168,14 +170,14 @@ export function DailySpendChart({ year, monthIndex, expenses }: DailySpendChartP
             type="date"
             value={customStart}
             onChange={(e) => setCustomStart(e.target.value)}
-            className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-indigo-500"
+            className="rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs text-zinc-700 outline-none focus:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200"
           />
-          <span className="text-xs text-slate-400">to</span>
+          <span className="text-xs text-zinc-400">to</span>
           <input
             type="date"
             value={customEnd}
             onChange={(e) => setCustomEnd(e.target.value)}
-            className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-indigo-500"
+            className="rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs text-zinc-700 outline-none focus:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200"
           />
         </div>
       )}
@@ -192,7 +194,7 @@ export function DailySpendChart({ year, monthIndex, expenses }: DailySpendChartP
             y1={chartHeight}
             x2={chartWidth}
             y2={chartHeight}
-            stroke="#E2E8F0"
+            className="stroke-zinc-200 dark:stroke-zinc-800"
             strokeWidth={1}
           />
 
@@ -203,8 +205,9 @@ export function DailySpendChart({ year, monthIndex, expenses }: DailySpendChartP
               x2={chartWidth}
               y2={avgY}
               stroke="#F59E0B"
-              strokeWidth={1.5}
+              strokeWidth={1.25}
               strokeDasharray="4 4"
+              opacity={0.85}
             />
           )}
 
@@ -224,8 +227,8 @@ export function DailySpendChart({ year, monthIndex, expenses }: DailySpendChartP
                   rx={3}
                   className={
                     bar.amount > 0
-                      ? 'fill-indigo-600 transition-opacity hover:opacity-80'
-                      : 'fill-slate-100'
+                      ? 'fill-zinc-900 transition-opacity hover:opacity-75 dark:fill-zinc-100'
+                      : 'fill-zinc-100 dark:fill-zinc-800/80'
                   }
                 >
                   <title>
@@ -238,7 +241,7 @@ export function DailySpendChart({ year, monthIndex, expenses }: DailySpendChartP
                     x={x + barWidth / 2}
                     y={chartHeight + 15}
                     textAnchor="middle"
-                    className="fill-slate-400 text-[10px]"
+                    className="fill-zinc-400 text-[10px] dark:fill-zinc-500"
                   >
                     {bar.label}
                   </text>

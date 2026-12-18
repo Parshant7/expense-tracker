@@ -4,8 +4,10 @@ import {
   LayoutDashboard,
   ListOrdered,
   LogOut,
+  Moon,
   Plus,
   StickyNote,
+  Sun,
   Tags,
 } from 'lucide-react';
 import { ToastContainer, type ToastItem } from './components/Toast';
@@ -18,6 +20,7 @@ import { QuickAddModal } from './features/expenses/QuickAddModal';
 import { useExpenseData } from './features/expenses/useExpenseData';
 import { SideNotesView } from './features/side-notes/SideNotesView';
 import { useSideNotes } from './features/side-notes/useSideNotes';
+import { useTheme } from './features/theme/useTheme';
 import { toISODate } from './lib/dates';
 import type { Expense, ExpenseFilters } from './types/expense';
 
@@ -32,6 +35,7 @@ const INITIAL_FILTERS: ExpenseFilters = {
 
 function ExpenseTrackerShell() {
   const { user, loading: authLoading, signOut } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   const notify = useCallback((message: string, variant: 'success' | 'error' = 'success') => {
@@ -103,14 +107,14 @@ function ExpenseTrackerShell() {
 
   if (authLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500">
+      <div className="flex min-h-screen items-center justify-center bg-zinc-50 text-sm text-zinc-500 dark:bg-zinc-950 dark:text-zinc-400">
         Loading...
       </div>
     );
   }
 
   if (!user) {
-    return <AuthPage />;
+    return <AuthPage theme={theme} onToggleTheme={toggleTheme} />;
   }
 
   const handlePrevMonth = () => {
@@ -158,67 +162,66 @@ function ExpenseTrackerShell() {
     setQuickAddOpen(true);
   };
 
+  const navItems = [
+    { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+    { id: 'history', label: 'History', icon: ListOrdered },
+    { id: 'side-notes', label: 'Side Notes', icon: StickyNote },
+  ] as const;
+
   return (
-    <div className="min-h-screen bg-slate-50 pb-24 sm:pb-10">
-      {/* Top Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur-md">
+    <div className="min-h-screen bg-zinc-50 pb-28 dark:bg-zinc-950 sm:pb-12">
+      {/* Minimal Top Header */}
+      <header className="sticky top-0 z-30 border-b border-zinc-200/80 bg-white/80 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/80">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-2xs">
-              <IndianRupee size={18} />
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">
+              <IndianRupee size={16} />
             </div>
             <div>
-              <h1 className="text-base font-bold tracking-tight text-slate-900">SpendLog</h1>
-              <p className="hidden text-[11px] text-slate-400 sm:block">{user.email}</p>
+              <h1 className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+                SpendLog
+              </h1>
+              <p className="hidden text-[11px] text-zinc-400 dark:text-zinc-500 sm:block">
+                {user.email}
+              </p>
             </div>
           </div>
 
           {/* Desktop Navigation Tabs */}
-          <nav className="hidden items-center gap-1 rounded-xl bg-slate-100 p-1 sm:flex">
-            <button
-              type="button"
-              onClick={() => setActiveTab('overview')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                activeTab === 'overview'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <LayoutDashboard size={14} />
-              Overview
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('history')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                activeTab === 'history'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <ListOrdered size={14} />
-              History
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('side-notes')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                activeTab === 'side-notes'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <StickyNote size={14} />
-              Side Notes
-            </button>
+          <nav className="hidden items-center gap-1 rounded-xl bg-zinc-100/90 p-1 dark:bg-zinc-900 sm:flex">
+            {navItems.map(({ id, label, icon: Icon }) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setActiveTab(id)}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                  activeTab === id
+                    ? 'bg-white text-zinc-900 shadow-2xs dark:bg-zinc-800 dark:text-zinc-100'
+                    : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+                }`}
+              >
+                <Icon size={14} />
+                {label}
+              </button>
+            ))}
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="rounded-xl border border-zinc-200 bg-white p-2 text-zinc-600 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            >
+              {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+            </button>
+
             <button
               type="button"
               onClick={() => setCategoryManagerOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-2.5 py-2 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
               title="Manage Categories"
             >
               <Tags size={15} />
@@ -228,12 +231,12 @@ function ExpenseTrackerShell() {
             <button
               type="button"
               onClick={openNewExpense}
-              className="hidden items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-2xs transition hover:bg-indigo-700 sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-xl bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 sm:inline-flex"
               title="Quick Add Expense (Shortcut: N)"
             >
               <Plus size={15} />
               Add Expense
-              <kbd className="ml-1 rounded bg-indigo-500 px-1.5 py-0.5 text-[10px] font-medium text-indigo-50">
+              <kbd className="ml-0.5 rounded bg-zinc-700 px-1.5 py-0.5 text-[10px] font-medium text-zinc-200 dark:bg-zinc-300 dark:text-zinc-800">
                 N
               </kbd>
             </button>
@@ -241,60 +244,20 @@ function ExpenseTrackerShell() {
             <button
               type="button"
               onClick={signOut}
-              className="rounded-xl p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+              className="rounded-xl p-2 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700 dark:text-zinc-500 dark:hover:bg-zinc-900 dark:hover:text-zinc-200"
               title="Sign Out"
               aria-label="Sign Out"
             >
-              <LogOut size={16} />
+              <LogOut size={15} />
             </button>
           </div>
         </div>
-
-        {/* Mobile Navigation Tabs */}
-        <nav className="grid grid-cols-3 gap-1 border-t border-slate-100 bg-slate-50/80 px-4 py-1.5 sm:hidden">
-          <button
-            type="button"
-            onClick={() => setActiveTab('overview')}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition ${
-              activeTab === 'overview'
-                ? 'bg-white text-slate-900 shadow-2xs'
-                : 'text-slate-600'
-            }`}
-          >
-            <LayoutDashboard size={14} />
-            Overview
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('history')}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition ${
-              activeTab === 'history'
-                ? 'bg-white text-slate-900 shadow-2xs'
-                : 'text-slate-600'
-            }`}
-          >
-            <ListOrdered size={14} />
-            History
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('side-notes')}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition ${
-              activeTab === 'side-notes'
-                ? 'bg-white text-slate-900 shadow-2xs'
-                : 'text-slate-600'
-            }`}
-          >
-            <StickyNote size={14} />
-            Side Notes
-          </button>
-        </nav>
       </header>
 
       {/* Main Content */}
       <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
         {dataLoading ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-500">
+          <div className="rounded-2xl border border-zinc-200/80 bg-white p-12 text-center text-sm text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
             Loading your expenses...
           </div>
         ) : activeTab === 'overview' ? (
@@ -337,11 +300,36 @@ function ExpenseTrackerShell() {
       <button
         type="button"
         onClick={openNewExpense}
-        className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-indigo-600 text-white shadow-lg transition active:scale-95 sm:hidden"
+        className="fixed bottom-20 right-4 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-zinc-900 text-white shadow-lg transition active:scale-95 dark:bg-zinc-100 dark:text-zinc-900 sm:hidden"
         aria-label="Add Expense"
       >
-        <Plus size={26} />
+        <Plus size={24} />
       </button>
+
+      {/* Mobile Bottom Tab Bar */}
+      <nav
+        aria-label="Mobile navigation"
+        className="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-3 border-t border-zinc-200/80 bg-white/90 px-2 py-1.5 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/90 sm:hidden"
+      >
+        {navItems.map(({ id, label, icon: Icon }) => {
+          const active = activeTab === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setActiveTab(id)}
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-medium transition ${
+                active
+                  ? 'text-zinc-900 dark:text-zinc-100'
+                  : 'text-zinc-400 dark:text-zinc-500'
+              }`}
+            >
+              <Icon size={18} strokeWidth={active ? 2.25 : 1.75} />
+              <span>{label}</span>
+            </button>
+          );
+        })}
+      </nav>
 
       {/* Quick-Add / Edit Expense Modal */}
       <QuickAddModal

@@ -15,8 +15,8 @@ interface DonutChartProps {
 }
 
 export function DonutChart({ slices, total, onSelectSlice }: DonutChartProps) {
-  const size = 180;
-  const strokeWidth = 26;
+  const size = 176;
+  const strokeWidth = 22;
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
 
@@ -37,7 +37,7 @@ export function DonutChart({ slices, total, onSelectSlice }: DonutChartProps) {
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#F1F5F9"
+          className="stroke-zinc-100 dark:stroke-zinc-800"
           strokeWidth={strokeWidth}
         />
         {slices.map((slice) => {
@@ -69,10 +69,10 @@ export function DonutChart({ slices, total, onSelectSlice }: DonutChartProps) {
       </svg>
 
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+        <span className="text-[10px] font-medium uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
           Total
         </span>
-        <span className="text-base font-bold text-slate-900 tabular-nums">
+        <span className="mt-0.5 text-sm font-semibold text-zinc-900 tabular-nums dark:text-zinc-100">
           {formatCurrency(total)}
         </span>
       </div>

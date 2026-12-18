@@ -54,7 +54,6 @@ export function QuickAddModal({
       setNote('');
     }
 
-    // Delay focus slightly so modal mount completes smoothly
     const timer = setTimeout(() => amountRef.current?.focus(), 40);
     return () => clearTimeout(timer);
   }, [isOpen, editingExpense]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -94,38 +93,41 @@ export function QuickAddModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 backdrop-blur-xs sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-xs sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label={editingExpense ? 'Edit Expense' : 'Quick Add Expense'}
-        className="w-full max-w-lg rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-2xl sm:p-6"
+        className="w-full max-w-md rounded-t-3xl border border-zinc-200/80 bg-white p-5 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 sm:rounded-2xl sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
             {editingExpense ? 'Edit Expense' : 'Add Expense'}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+            className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
             aria-label="Close modal"
           >
-            <X size={18} />
+            <X size={17} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-4">
           {/* Amount Input */}
           <div>
-            <label htmlFor="expense-amount" className="mb-1.5 block text-xs font-medium text-slate-500">
+            <label
+              htmlFor="expense-amount"
+              className="mb-1.5 block text-xs font-medium text-zinc-500 dark:text-zinc-400"
+            >
               Amount
             </label>
-            <div className="flex items-center rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 focus-within:border-indigo-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-indigo-500/20">
-              <span className="mr-2 text-2xl font-semibold text-slate-400">₹</span>
+            <div className="flex items-center rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 focus-within:border-zinc-400 focus-within:bg-white dark:border-zinc-800 dark:bg-zinc-950 dark:focus-within:border-zinc-600">
+              <span className="mr-2 text-2xl font-medium text-zinc-400 dark:text-zinc-500">₹</span>
               <input
                 ref={amountRef}
                 id="expense-amount"
@@ -134,14 +136,16 @@ export function QuickAddModal({
                 placeholder="0"
                 value={amountRaw}
                 onChange={(e) => setAmountRaw(sanitizeAmountInput(e.target.value))}
-                className="w-full bg-transparent text-3xl font-bold tracking-tight text-slate-900 tabular-nums outline-none placeholder:text-slate-300"
+                className="w-full bg-transparent text-3xl font-semibold tracking-tight text-zinc-900 tabular-nums outline-none placeholder:text-zinc-300 dark:text-zinc-100 dark:placeholder:text-zinc-700"
               />
             </div>
           </div>
 
           {/* Horizontal Scrollable Category Selector */}
           <div>
-            <span className="mb-2 block text-xs font-medium text-slate-500">Category</span>
+            <span className="mb-2 block text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              Category
+            </span>
             <div className="flex gap-2 overflow-x-auto pb-2">
               {activeCategories.map((cat) => {
                 const selected = cat.id === categoryId;
@@ -150,17 +154,17 @@ export function QuickAddModal({
                     key={cat.id}
                     type="button"
                     onClick={() => setCategoryId(cat.id)}
-                    className={`flex shrink-0 flex-col items-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition ${
+                    className={`flex shrink-0 flex-col items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition ${
                       selected
-                        ? 'border-indigo-600 bg-indigo-50/70 text-indigo-950 ring-1 ring-indigo-600'
-                        : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+                        ? 'border-zinc-900 bg-zinc-100 text-zinc-900 dark:border-zinc-100 dark:bg-zinc-800 dark:text-zinc-100'
+                        : 'border-zinc-200/80 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-400 dark:hover:bg-zinc-800/60'
                     }`}
                   >
                     <span
                       className="flex h-8 w-8 items-center justify-center rounded-full"
                       style={{ backgroundColor: `${cat.color}1F` }}
                     >
-                      <CategoryIcon name={cat.icon} color={cat.color} size={16} />
+                      <CategoryIcon name={cat.icon} color={cat.color} size={15} />
                     </span>
                     <span className="max-w-20 truncate">{cat.name}</span>
                   </button>
@@ -169,17 +173,19 @@ export function QuickAddModal({
             </div>
           </div>
 
-          {/* Date Picker: Today / Yesterday pills + Calendar */}
+          {/* Date Picker */}
           <div>
-            <span className="mb-1.5 block text-xs font-medium text-slate-500">Date</span>
+            <span className="mb-1.5 block text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              Date
+            </span>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setExpenseDate(todayISO)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                   expenseDate === todayISO
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
+                    : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700'
                 }`}
               >
                 Today
@@ -189,14 +195,14 @@ export function QuickAddModal({
                 onClick={() => setExpenseDate(yesterdayISO)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                   expenseDate === yesterdayISO
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
+                    : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700'
                 }`}
               >
                 Yesterday
               </button>
-              <label className="relative flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
-                <Calendar size={14} className="text-slate-500" />
+              <label className="relative flex cursor-pointer items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800">
+                <Calendar size={13} className="text-zinc-400" />
                 <input
                   type="date"
                   value={expenseDate}
@@ -210,7 +216,10 @@ export function QuickAddModal({
 
           {/* Note / Title */}
           <div>
-            <label htmlFor="expense-note" className="mb-1.5 block text-xs font-medium text-slate-500">
+            <label
+              htmlFor="expense-note"
+              className="mb-1.5 block text-xs font-medium text-zinc-500 dark:text-zinc-400"
+            >
               Note (optional)
             </label>
             <input
@@ -220,14 +229,14 @@ export function QuickAddModal({
               placeholder="e.g., Metro ticket or Swiggy dinner"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full rounded-xl border border-zinc-200 bg-zinc-50/50 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-zinc-400 focus:bg-white dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-100 dark:focus:border-zinc-600 dark:focus:bg-zinc-950"
             />
           </div>
 
           <button
             type="submit"
             disabled={!isValid}
-            className="w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
+            className="w-full rounded-xl bg-zinc-900 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-200 disabled:text-zinc-400 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
           >
             {editingExpense ? 'Save Changes' : 'Save Expense'}
           </button>
