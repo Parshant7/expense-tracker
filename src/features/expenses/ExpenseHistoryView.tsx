@@ -263,7 +263,7 @@ export function ExpenseHistoryView({
         )}
 
         {/* Category Multi-Select Chips */}
-        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5">
           <span className="mr-1 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             Category:
           </span>

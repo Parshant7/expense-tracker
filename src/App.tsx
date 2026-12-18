@@ -173,8 +173,8 @@ function ExpenseTrackerShell() {
             </div>
           </div>
 
-          {/* Navigation Tabs */}
-          <nav className="flex items-center gap-1 rounded-xl bg-slate-100 p-1">
+          {/* Desktop Navigation Tabs */}
+          <nav className="hidden items-center gap-1 rounded-xl bg-slate-100 p-1 sm:flex">
             <button
               type="button"
               onClick={() => setActiveTab('overview')}
@@ -249,6 +249,46 @@ function ExpenseTrackerShell() {
             </button>
           </div>
         </div>
+
+        {/* Mobile Navigation Tabs */}
+        <nav className="grid grid-cols-3 gap-1 border-t border-slate-100 bg-slate-50/80 px-4 py-1.5 sm:hidden">
+          <button
+            type="button"
+            onClick={() => setActiveTab('overview')}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition ${
+              activeTab === 'overview'
+                ? 'bg-white text-slate-900 shadow-2xs'
+                : 'text-slate-600'
+            }`}
+          >
+            <LayoutDashboard size={14} />
+            Overview
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('history')}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition ${
+              activeTab === 'history'
+                ? 'bg-white text-slate-900 shadow-2xs'
+                : 'text-slate-600'
+            }`}
+          >
+            <ListOrdered size={14} />
+            History
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('side-notes')}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition ${
+              activeTab === 'side-notes'
+                ? 'bg-white text-slate-900 shadow-2xs'
+                : 'text-slate-600'
+            }`}
+          >
+            <StickyNote size={14} />
+            Side Notes
+          </button>
+        </nav>
       </header>
 
       {/* Main Content */}
