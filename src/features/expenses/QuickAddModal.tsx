@@ -126,7 +126,7 @@ export function QuickAddModal({
             >
               Amount
             </label>
-            <div className="flex items-center rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 focus-within:border-zinc-400 focus-within:bg-white dark:border-zinc-800 dark:bg-zinc-950 dark:focus-within:border-zinc-600">
+            <div className="flex items-center rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 focus-within:border-zinc-400 focus-within:bg-white dark:border-zinc-800 dark:bg-zinc-950 dark:focus-within:border-zinc-600 dark:focus-within:bg-zinc-950">
               <span className="mr-2 text-2xl font-medium text-zinc-400 dark:text-zinc-500">₹</span>
               <input
                 ref={amountRef}
@@ -136,7 +136,7 @@ export function QuickAddModal({
                 placeholder="0"
                 value={amountRaw}
                 onChange={(e) => setAmountRaw(sanitizeAmountInput(e.target.value))}
-                className="w-full bg-transparent text-3xl font-semibold tracking-tight text-zinc-900 tabular-nums outline-none placeholder:text-zinc-300 dark:text-zinc-100 dark:placeholder:text-zinc-700"
+                className="w-full bg-transparent text-3xl font-semibold tracking-tight text-zinc-900 tabular-nums outline-none placeholder:text-zinc-300 dark:text-white dark:placeholder:text-zinc-600"
               />
             </div>
           </div>
